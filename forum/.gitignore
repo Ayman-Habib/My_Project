@@ -1,0 +1,55 @@
+# Binaries and executables
+main
+forum
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# SQLite database files (keep only one in root)
+cmd/forum.db*
+/cmd/forum.db*
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Go workspace file
+go.work
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Go module download cache
+go.sum.backup
+
+# Environment files
+.env
+.env.local
+
+# Build artifacts
+dist/
+build/

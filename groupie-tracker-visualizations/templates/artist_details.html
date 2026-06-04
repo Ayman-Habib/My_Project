@@ -1,0 +1,37 @@
+{{ template "header.html" . }}
+
+<div class="main-content">
+    <img
+        src="{{ .Artist.Image }}"
+        alt="{{ .Artist.Name }}"
+    >
+    <h1>{{ .Artist.Name }}</h1>
+
+    <h2>Members</h2>
+    <ul>
+        {{ range .Artist.Members }}
+        <li>{{ . }}</li>
+        {{ end }}
+    </ul>
+
+    <h2>First Album</h2>
+    <p>{{ .Artist.FirstAlbum }}</p>
+
+    <h2>Concert Dates & Locations</h2>
+    <div class="locations-wrapper"> 
+        {{ range $location, $dates := .Relation.DatesLocations }}
+        <div class="location-card"> 
+            <h3>{{ $location }}</h3>
+            <ul>
+                {{ range $dates }}
+                <li>{{ . }}</li>
+                {{ end }}
+            </ul>
+        </div>
+        {{ end }}
+    </div>
+        
+    <a href="/" class="back-button">Back to All Artists</a>
+</div>
+
+{{ template "footer.html" . }}

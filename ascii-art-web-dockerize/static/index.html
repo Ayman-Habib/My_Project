@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combined Form</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+        <h1>Combined Input Form</h1>
+
+        <form method="POST" action="/process-combined-form">
+            <div>
+                <label for="message">Your Message:</label>
+                <textarea id="message" name="message" rows="5" placeholder="Type your message here..." required></textarea>
+            </div>
+            <div class="font-selection">
+                <label for="font">Font Style:</label>
+                <select id="font" name="font" required>
+                    <option value="standard">Standard</option>
+                    <option value="shadow">Shadow</option>
+                    <option value="thinkertoy">Thinkertoy</option>
+                </select>
+            </div>
+            <div>
+                <input type="submit" value="Submit All">
+            </div>
+        </form>
+
+        <hr>
+
+        {{if .TextResult}}
+            <div class="result-display">
+                <div class="text-result-output">{{.TextResult}}</div> 
+                <p>Your chosen font: <strong>{{.SelectFont}}</strong></p> 
+            </div>
+        {{else if .Error}}
+            <div class="error-display">
+                <h2>Error:</h2>
+                <p>{{.Error}}</p>
+            </div>
+        {{end}}
+</body>
+</html>

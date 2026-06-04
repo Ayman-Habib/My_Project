@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Brick Breaker (DOM)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./styles/styles.css" />
+</head>
+<body>
+  
+<div id="hud">
+  <div>Time: <span id="time">0.0</span>s</div>
+  <div>Score: <span id="score">0</span></div>
+  <div>Lives: <span id="lives">3</span></div>
+  <div>FPS: <span id="fps">0</span></div>
+  <button id="pauseBtn" aria-label="Pause">⏸</button>
+</div>
+
+
+  <div id="game" aria-label="Game Area">
+    <!-- Entities are injected by JS (paddle, ball, bricks) -->
+  </div>
+
+  <div id="overlay" hidden>
+    <div class="modal">
+      <h2>Paused</h2>
+      <div class="actions">
+        <button id="continueBtn">Continue</button>
+        <button id="restartBtn">Restart</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

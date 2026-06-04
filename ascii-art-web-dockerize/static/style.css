@@ -1,0 +1,145 @@
+/* static/style.css */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f8f8;
+}
+h1, h2 {
+    color: #0056b3;
+    text-align: center;
+    margin-bottom: 20px;
+}
+form div {
+    margin-bottom: 15px;
+}
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+input[type="text"], textarea, select {
+    width: calc(100% - 22px); /* Account for padding and border */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+    font-size: 1em;
+}
+textarea {
+    resize: vertical; /* Allow vertical resizing for text areas */
+}
+input[type="submit"], button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+input[type="submit"]:hover, button:hover {
+    background-color: #0056b3;
+}
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+p {
+    margin-bottom: 10px;
+}
+.result-display {
+    margin-top: 25px;
+    padding: 15px;
+    border: 1px solid #d4edda;
+    background-color: #d4edda;
+    color: #155724;
+    border-radius: 5px;
+}
+/* Removed specific 'p' styling for word-break/white-space here
+   because the <pre> tag will handle it. */
+.result-display p {
+    margin-bottom: 0.5em; /* Keep some margin for paragraphs if they are used */
+    line-height: 1.2em; /* Keep line height consistent */
+}
+
+/* --- NEW STYLES FOR PREFORMATTED TEXT --- */
+.result-display pre {
+    white-space: pre;      /* Preserve spaces and newlines exactly as typed */
+    overflow-x: auto;      /* Enable horizontal scrolling if text overflows */
+    overflow-y: hidden;    /* Hide vertical scrollbar unless needed by content */
+    font-family: 'Courier New', Courier, monospace; /* Use a monospaced font */
+    font-size: 0.9em;      /* Slightly smaller font for dense ASCII art */
+    padding: 10px;         /* Add some padding inside the pre block */
+    background-color: #e6ffe6; /* Slightly different background for pre block */
+    border-radius: 4px;    /* Rounded corners for the pre block */
+    margin: 0;             /* Remove default margin from pre tag */
+    line-height: 1;        /* Tighten line height specifically for ASCII art */
+}
+
+.error-display {
+    margin-top: 25px;
+    padding: 15px;
+    border: 1px solid #f5c6cb;
+    background-color: #f8d7da;
+    color: #721c24;
+    border-radius: 5px;
+}
+hr {
+    margin: 40px 0;
+    border: 0;
+    border-top: 1px solid #eee;
+}
+.font-selection {
+    margin-bottom: 20px; /* Add some space below it */
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    display: flex; /* Use flexbox for layout */
+    align-items: center; /* Vertically align items */
+    gap: 15px; /* Space between label and select */
+}
+
+/* Style the label within this section */
+.font-selection label {
+    font-weight: bold;
+    color: #333;
+    min-width: 100px; /* Give the label a minimum width */
+}
+
+/* Style the select dropdown within this section */
+.font-selection select {
+    padding: 8px 12px;
+    border: 1px solid #007bff; /* Blue border */
+    border-radius: 5px;
+    background-color: #ffffff;
+    font-size: 1em;
+    cursor: pointer;
+    flex-grow: 1; /* Allow select to take up remaining space */
+    max-width: 250px; /* Max width for the select */
+    appearance: none; /* Remove default browser styling */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%23212121" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>'); /* Custom arrow */
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 20px;
+}
+
+.font-selection select:hover {
+    border-color: #0056b3;
+}
+
+.font-selection select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    border-color: #0056b3;
+}

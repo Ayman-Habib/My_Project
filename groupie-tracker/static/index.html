@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artists Showcase</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>
+        Featured Artists
+    </h1>
+    <div class="artist-grid">
+        {{ range . }}
+        <a href="/artist/{{ .ID }}">
+                <img
+                    src="{{ .Image }}"
+                    alt="{{ .Name }}"
+                >
+                <h3>{{ .Name }}</h3>
+        {{ end }}
+        </a>
+    </div>
+</body>
+</html>

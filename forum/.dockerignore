@@ -1,0 +1,27 @@
+# Ignore git files
+.git
+.gitignore
+
+# Ignore build artifacts
+main
+*.exe
+
+# Ignore database files (they will be created fresh in container)
+*.db
+*.db-shm
+*.db-wal
+
+# Ignore documentation
+*.md
+*.txt
+
+# Ignore IDE files
+.vscode
+.idea
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore logs
+*.log

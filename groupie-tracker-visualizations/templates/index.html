@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artists Showcase</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <video autoplay muted loop id="background-video">
+        <source src="/static/cool-video.mp4" type="video/mp4">
+    </video>
+
+    <div class="content">
+        <h1>
+            Featured Artists
+        </h1>
+        <div class="artist-grid">
+            {{ range . }}
+            <a href="/artist/{{ .ID }}">
+                <img
+                    src="{{ .Image }}"
+                    alt="{{ .Name }}"
+                >
+                <h3>{{ .Name }}</h3>
+            </a> {{ end }}
+        </div>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,10 @@
+{{ template "header.html" . }}
+</div><body class="error-page">
+    <div class="error-box">
+        <h1>Error {{.StatusCode}}</h1>
+        <p>{{ .StatusText }}</p>
+        <a href="/" class="back-button">Back to All Artists</a>
+    </div>
+</body>
+
+{{ template "footer.html" . }}

@@ -1,0 +1,65 @@
+:root {
+  --w: 800px;
+  --h: 600px;
+  --bg: #0f1117;
+  --fg: #e8e8e8;
+  --accent: #4cc9f0;
+  --brick: #478eda;
+  --brick2: #ffbb3d;
+  --paddle: #7bbe6d;
+  --ball: #f8f9fa;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #0b0d12; color: var(--fg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  display: grid; place-content: center; min-height: 100vh; gap: 12px;
+}
+
+#hud {
+  width: var(--w);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 8px 12px; background: #111522; border-radius: 10px;
+  border: 1px solid #1c2133;
+}
+#hud button {
+  border: 1px solid #2a3350; background: #141a2a; color: var(--fg);
+  padding: 6px 10px; border-radius: 8px; cursor: pointer;
+}
+
+#game {
+  width: var(--w); height: var(--h);
+  position: relative; overflow: hidden;
+  background: var(--bg);
+  border: 1px solid #1c2133; border-radius: 12px;
+}
+
+/* Ensure hidden elements are actually hidden everywhere */
+[hidden] { display: none !important; }
+
+/* Entities are absolutely positioned but moved with transform for perf */
+.entity {
+  position: absolute; will-change: transform;
+}
+
+#overlay {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  background: rgba(0,0,0,0.45);
+}
+.modal {
+  background: #121726; border: 1px solid #2a3350; border-radius: 10px;
+  padding: 16px 20px; min-width: 240px; text-align: center;
+}
+.actions { display: flex; gap: 10px; justify-content: center; margin-top: 12px; }
+.actions button {
+  border: 1px solid #2a3350; background: #141a2a; color: var(--fg);
+  padding: 8px 14px; border-radius: 8px; cursor: pointer;
+}
+
+.paddle { width: 100px; height: 14px; background: var(--paddle); border-radius: 8px; }
+.ball   { width: 20px; height: 20px; background: var(--ball); border-radius: 999px; }
+
+.brick  { width: 64px; height: 20px; border-radius: 3px; }
+.brick.color1 { background: var(--brick); }
+.brick.color2 { background: var(--brick2); }

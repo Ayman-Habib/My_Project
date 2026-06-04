@@ -1,0 +1,351 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+body {
+  min-width: 230px;
+  max-width: 550px;
+  margin: 0 auto;
+  font: 14px "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.4em;
+  color: #17202a;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(40, 145, 128, 0.18), transparent 28%),
+    linear-gradient(145deg, #f3f7f4 0%, #e7eef5 48%, #f7f1ea 100%);
+  font-weight: 300;
+}
+
+.hidden {
+  display: none;
+}
+
+.todoapp {
+  position: relative;
+  margin: 130px 0 40px;
+  overflow: hidden;
+  border: 1px solid rgba(23, 32, 42, 0.08);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 18px 45px rgba(26, 44, 56, 0.16),
+    0 2px 0 rgba(255, 255, 255, 0.8) inset;
+}
+
+.todoapp h1 {
+  position: absolute;
+  top: -140px;
+  width: 100%;
+  margin: 0;
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  color: #1e6f67;
+  letter-spacing: 0;
+}
+
+.header {
+  position: relative;
+}
+
+.new-todo,
+.edit {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid #999999;
+  font: inherit;
+  font-size: 24px;
+  line-height: 1.4em;
+  color: inherit;
+  box-shadow: inset 0 -1px 5px rgba(0, 0, 0, 0.2);
+}
+
+.new-todo {
+  height: 65px;
+  padding: 16px 16px 16px 60px;
+  border: none;
+  background: #fffdf8;
+  box-shadow: inset 0 -2px 0 rgba(30, 111, 103, 0.08);
+}
+
+.new-todo::placeholder {
+  color: rgba(0, 0, 0, 0.4);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.main {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(30, 111, 103, 0.12);
+}
+
+.toggle-all {
+  position: absolute;
+  right: 100%;
+  bottom: 100%;
+  width: 1px;
+  height: 1px;
+  border: none;
+  opacity: 0;
+}
+
+.toggle-all + label {
+  position: absolute;
+  top: -65px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 65px;
+  font-size: 0;
+}
+
+.toggle-all + label::before {
+  content: "\276f";
+  display: inline-block;
+  padding: 10px 27px;
+  color: #9b7665;
+  font-size: 22px;
+  transform: rotate(90deg);
+}
+
+.toggle-all:checked + label::before {
+  color: #1e6f67;
+}
+
+.todo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-list li {
+  position: relative;
+  border-bottom: 1px solid rgba(30, 111, 103, 0.1);
+  font-size: 24px;
+}
+
+.todo-list li.todo {
+  background: rgba(255, 255, 255, 0.82);
+  transition: background 0.2s ease;
+}
+
+.todo-list li.todo:hover {
+  background: #fbf8ef;
+}
+
+.todo-list li:last-child {
+  border-bottom: none;
+}
+
+.todo-list li.editing {
+  padding: 0;
+  border-bottom: none;
+}
+
+.todo-list li.editing .view {
+  display: none;
+}
+
+.todo-list li.editing .edit {
+  display: block;
+  width: calc(100% - 43px);
+  margin: 0 0 0 43px;
+  padding: 12px 16px;
+}
+
+.todo-list li .toggle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  height: 40px;
+  margin: auto 0;
+  border: none;
+  opacity: 0;
+}
+
+.todo-list li .toggle + label {
+  display: block;
+  padding: 15px 15px 15px 60px;
+  overflow-wrap: break-word;
+  color: #484848;
+  font-weight: 400;
+  line-height: 1.2;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%22-10%20-18%20100%20135%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2246%22%20fill%3D%22none%22%20stroke%3D%22%239b7665%22%20stroke-width%3D%226%22/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center left;
+  transition: color 0.4s;
+}
+
+.todo-list li .toggle:checked + label {
+  background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%22-10%20-18%20100%20135%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2246%22%20fill%3D%22none%22%20stroke%3D%22%231e6f67%22%20stroke-width%3D%226%22/%3E%3Cpath%20fill%3D%22%231e6f67%22%20d%3D%22M72%2025L42%2071%2027%2056l-4%204%2020%2020%2034-52z%22/%3E%3C/svg%3E");
+}
+
+.todo-list li.completed label {
+  color: #8d9a97;
+  text-decoration: line-through;
+}
+
+.todo-list li .destroy {
+  display: none;
+  position: absolute;
+  top: 0;
+  right: 10px;
+  bottom: 0;
+  width: 40px;
+  height: 40px;
+  margin: auto 0;
+  color: #9b7665;
+  font-size: 30px;
+  transition: color 0.2s ease-out;
+}
+
+.todo-list li .destroy::after {
+  content: "\00d7";
+  display: block;
+  height: 100%;
+  line-height: 1.1;
+}
+
+.todo-list li .destroy:hover,
+.todo-list li .destroy:focus {
+  color: #c18585;
+}
+
+.todo-list li:hover .destroy {
+  display: block;
+}
+
+.todo-list li .edit {
+  display: none;
+}
+
+.footer {
+  position: relative;
+  height: 40px;
+  padding: 10px 15px;
+  border-top: 1px solid rgba(30, 111, 103, 0.12);
+  color: #596965;
+  text-align: center;
+  background: #fffdf8;
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 50px;
+  overflow: hidden;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.2),
+    0 8px 0 -3px #eee7dc,
+    0 9px 1px -3px rgba(0, 0, 0, 0.2),
+    0 16px 0 -6px #eee7dc,
+    0 17px 2px -6px rgba(0, 0, 0, 0.2);
+}
+
+.todo-count {
+  float: left;
+  text-align: left;
+}
+
+.todo-count strong {
+  font-weight: 300;
+}
+
+.filters {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filters li {
+  display: inline;
+}
+
+.filters li a {
+  margin: 3px;
+  padding: 3px 7px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.filters li a:hover {
+  border-color: #d6a86f;
+}
+
+.filters li a.selected {
+  border-color: #1e6f67;
+  background: rgba(30, 111, 103, 0.08);
+  color: #1e6f67;
+}
+
+.clear-completed {
+  position: relative;
+  z-index: 1;
+  float: right;
+  line-height: 19px;
+  text-decoration: none;
+}
+
+.clear-completed:hover {
+  text-decoration: underline;
+}
+
+.info {
+  margin: 65px auto 0;
+  color: #52645f;
+  font-size: 11px;
+  text-align: center;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.info p {
+  line-height: 1;
+}
+
+:focus,
+.toggle:focus + label,
+.toggle-all:focus + label {
+  outline: 0;
+  box-shadow: 0 0 2px 2px rgba(30, 111, 103, 0.35);
+}
+
+@media (max-width: 430px) {
+  .footer {
+    height: 70px;
+  }
+
+  .filters {
+    bottom: 10px;
+  }
+}
